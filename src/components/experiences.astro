@@ -1,6 +1,9 @@
 ---
 import { Image } from "astro:assets";
 import SectionHeader from "./SectionHeader.astro";
+import { messages, type MessageKey } from "@/i18n/messages";
+
+const t = messages.pt;
 import sihs from "../../public/sihs.png";
 import paraguacu from "../../public/paraguacu.jpg";
 import type { ImageMetadata } from "astro";
@@ -30,31 +33,22 @@ const experiences: Experience[] = [
     description:
       "Publish and maintain the GIS stack water teams use in the browser, plus the surrounding software — REST APIs, auth, and internal tools that sit on the same government infrastructure.",
     highlights: [
-      {
-        k: "ArcGIS",
-        v: "Web maps, Dashboards, and Experience Builder apps for network planning and field/office staff.",
-      },
-      {
-        k: "Data",
-        v: "PostGIS / PostgreSQL as source of truth; APIs shared by maps and ops tools.",
-      },
-      {
-        k: "Software",
-        v: "Systems portal and meeting-room booking with LDAP — products beyond the map.",
-      },
+      { k: "Apps", v: "Experience Builder" },
+      { k: "Integração", v: "APIs" },
+      { k: "Painéis", v: "Dashboards" },
+      { k: "Demanda", v: "Demandas" },
+      { k: "Testes", v: "Jest" },
+      { k: "Diagnóstico", v: "Manutenção" },
     ],
     technologies: [
       "ArcGIS Enterprise",
-      "ArcGIS Dashboards",
       "Experience Builder",
-      "Web Maps",
-      "MapLibre GL",
-      "PostGIS",
-      "QGIS",
-      "TypeScript",
+      "Dashboards",
       "React",
-      "PostgreSQL",
-      "LDAP",
+      "TypeScript",
+      "Tailwind CSS",
+      "Jest",
+      "PostGIS",
     ],
     logo: sihs as ImageMetadata,
     isImage: true,
@@ -68,18 +62,9 @@ const experiences: Experience[] = [
     description:
       "Corporate infrastructure: keep servers, networks, and people unblocked so engineering work can ship.",
     highlights: [
-      { k: "Infra", v: "Windows Server and corporate network monitoring in a live operations environment." },
-      { k: "Ops", v: "L1/L2 tickets and SLAs — incident triage, not just hardware swaps." },
-      { k: "IAM", v: "Active Directory, workstations, and the access layer the rest of the company sits on." },
+      { k: "Suporte", v: "Chamados" },
     ],
-    technologies: [
-      "Windows Server",
-      "Active Directory",
-      "Networking",
-      "Helpdesk",
-      "Monitoring",
-      "Troubleshooting",
-    ],
+    technologies: ["Hardware", "Software", "Sistemas operacionais", "Rede local"],
     logo: paraguacu as ImageMetadata,
     isImage: true,
   },
@@ -92,39 +77,33 @@ const experiences: Experience[] = [
     description:
       "End-to-end web products for clients — prototype to production, with the same delivery bar as the GIS work: ship it, don’t just demo it.",
     highlights: [
-      { k: "Web", v: "Landing pages and dashboards in React / TypeScript, designed to convert and to last." },
-      { k: "Integrate", v: "Payments, APIs, and relational databases wired into real user flows." },
-      { k: "Ship", v: "CI-friendly deploys on Vercel — lean pipelines, SEO, maintainable code." },
+      { k: "Web", v: "React e Node" },
     ],
-    technologies: [
-      "React",
-      "TypeScript",
-      "Node.js",
-      "PostgreSQL",
-      "Vite",
-      "Figma",
-      "Vercel",
-      "SEO",
-    ],
+    technologies: ["React", "TypeScript", "Node.js", "Express"],
     logo: "⚡",
     isImage: false,
   },
 ];
 ---
 
-<section id="experience" class="w-full py-20 md:py-28 relative overflow-hidden border-t border-[#ffffff08]">
+<section id="experience" class="w-full py-20 md:py-28 relative overflow-hidden border-t border-[color-mix(in_srgb,var(--accent-primary)_32%,transparent)]">
   <div class="max-w-5xl mx-auto">
     <SectionHeader
-      index="03"
-      eyebrow="Experience"
-      title="Where I’ve worked"
-      description="SIHS software & GIS, infrastructure support at Paraguaçu, and independent web products."
+      index="04"
+      eyebrow={t["exp.eyebrow"]}
+      eyebrowKey="exp.eyebrow"
+      title={t["exp.title"]}
+      titleKey="exp.title"
+      description={t["exp.description"]}
+      descriptionKey="exp.description"
       align="center"
     />
 
     <div class="experience-list space-y-6 md:space-y-8">
       {
-        experiences.map((exp, index) => (
+        experiences.map((exp, index) => {
+          const k = (suffix: string) => `exp.${index}.${suffix}` as MessageKey;
+          return (
           <article
             class="reveal-on-scroll exp-card group" data-spotlight
             style={`transition-delay: ${index * 0.08}s`}
@@ -137,7 +116,8 @@ const experiences: Experience[] = [
                   {exp.isImage ? (
                     <Image
                       src={exp.logo as ImageMetadata}
-                      alt={exp.company}
+                      alt={t[k("company")]}
+                      data-i18n-alt={k("company")}
                       class="exp-logo-img"
                       width={index === 0 ? 112 : 80}
                       height={index === 0 ? 136 : 80}
@@ -149,28 +129,28 @@ const experiences: Experience[] = [
 
                 <div class="exp-header-text">
                   <div class="exp-meta-row">
-                    <span class="exp-role-badge">{exp.role}</span>
-                    <span class="exp-type-chip">{exp.type}</span>
+                    <span class="exp-role-badge" data-i18n={k("role")}>{t[k("role")]}</span>
+                    <span class="exp-type-chip" data-i18n={k("type")}>{t[k("type")]}</span>
                   </div>
-                  <h3 class="exp-company">{exp.companyShort}</h3>
-                  <p class="exp-company-full">{exp.company}</p>
-                  {exp.focus && <p class="exp-focus">{exp.focus}</p>}
+                  <h3 class="exp-company" data-i18n={k("short")}>{t[k("short")]}</h3>
+                  <p class="exp-company-full" data-i18n={k("company")}>{t[k("company")]}</p>
+                  {exp.focus && <p class="exp-focus" data-i18n={k("focus")}>{t[k("focus")]}</p>}
                   <time class="exp-period" datetime={exp.period.replace(" — ", "/")}>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="exp-period-icon" aria-hidden="true">
                       <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z"/>
                     </svg>
-                    {exp.period}
+                    <span data-i18n={k("period")}>{t[k("period")]}</span>
                   </time>
                 </div>
               </header>
 
-              <p class="exp-description">{exp.description}</p>
+              <p class="exp-description" data-i18n={k("description")}>{t[k("description")]}</p>
 
               <ul class="exp-highlights">
-                {exp.highlights.map((item) => (
+                {exp.highlights.map((item, hi) => (
                   <li>
-                    <span class="exp-highlight-k">{item.k}</span>
-                    <span>{item.v}</span>
+                    <span class="exp-highlight-k" data-i18n={k(`h${hi}k`)}>{t[k(`h${hi}k`)]}</span>
+                    <span data-i18n={k(`h${hi}v`)}>{t[k(`h${hi}v`)]}</span>
                   </li>
                 ))}
               </ul>
@@ -182,7 +162,8 @@ const experiences: Experience[] = [
               </div>
             </div>
           </article>
-        ))
+          );
+        })
       }
     </div>
   </div>
@@ -311,7 +292,7 @@ const experiences: Experience[] = [
     letter-spacing: 0.02em;
     text-transform: uppercase;
     color: var(--background);
-    background: linear-gradient(135deg, var(--sec), #818cf8);
+    background: linear-gradient(135deg, var(--sec), var(--accent-gold));
     border-radius: 0;
     box-shadow: 0 2px 12px var(--glow);
   }

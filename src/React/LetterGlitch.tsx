@@ -1,7 +1,7 @@
 import { useRef, useEffect } from "react";
 
 const LetterGlitch = ({
-  glitchColors = ["#3730a3", "#818cf8", "#1e1b4b"],
+  glitchColors = ["#0d6d78", "#2ec4d0", "#071820"],
   glitchSpeed = 33,
   centerVignette = false,
   outerVignette = false,

@@ -1,41 +1,39 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
+import { messages } from "@/i18n/messages";
+
+const t = messages.pt;
 
 const facts = [
-  { label: "Current role", value: "Software Developer · SIHS" },
-  { label: "Stack", value: "React · Node · GIS · SQL" },
-  { label: "Based in", value: "Salvador, Brazil · UTC−3" },
-  { label: "Availability", value: "Remote worldwide" },
-  { label: "Languages", value: "Portuguese · English" },
-  { label: "Work style", value: "End-to-end ownership" },
-];
+  { labelKey: "about.fact.role", valueKey: "about.fact.roleV" },
+  { labelKey: "about.fact.stack", valueKey: "about.fact.stackV" },
+  { labelKey: "about.fact.based", valueKey: "about.fact.basedV" },
+  { labelKey: "about.fact.availability", valueKey: "about.fact.availabilityV" },
+  { labelKey: "about.fact.languages", valueKey: "about.fact.languagesV" },
+  { labelKey: "about.fact.style", valueKey: "about.fact.styleV" },
+] as const;
 ---
 
-<section id="about" class="w-full py-20 md:py-28 border-t border-[#ffffff08]" aria-label="About">
+<section id="about" class="w-full py-20 md:py-28 border-t border-[color-mix(in_srgb,var(--accent-primary)_32%,transparent)]" aria-label={t["about.aria"]} data-i18n-aria="about.aria">
   <div class="max-w-5xl mx-auto">
     <SectionHeader
       index="01"
-      eyebrow="Profile"
-      title="From Salvador to remote teams worldwide"
-      description="I build and ship software end to end — interfaces, APIs, and data. GIS is one of my strongest stacks, not the only thing I do."
+      eyebrow={t["about.eyebrow"]}
+      eyebrowKey="about.eyebrow"
+      title={t["about.title"]}
+      titleKey="about.title"
+      description={t["about.description"]}
+      descriptionKey="about.description"
     />
 
     <div class="grid lg:grid-cols-5 gap-8 lg:gap-12">
       <div class="reveal-on-scroll lg:col-span-3 space-y-5 text-[var(--white-icon)] leading-relaxed text-base md:text-lg">
+        <p data-i18n="about.p1">{t["about.p1"]}</p>
         <p>
-          Most of my work is product engineering: schema design, auth, REST APIs, and React/TypeScript
-          apps that real teams use daily. I care about shipping something maintainable — not demos that
-          die after the pitch.
+          <span data-i18n="about.p2a">{t["about.p2a"]}</span><span class="text-[var(--white)]" data-i18n="about.p2b">{t["about.p2b"]}</span><span data-i18n="about.p2c">{t["about.p2c"]}</span>
         </p>
         <p>
-          At <span class="text-[var(--white)]">SIHS (Government of Bahia)</span> that means portals,
-          booking systems, and water-network tools. When the domain is spatial I use ArcGIS, PostGIS,
-          and MapLibre; when it isn’t, I still own the full stack.
-        </p>
-        <p>
-          I’m looking for <span class="text-[var(--white)]">international remote roles</span> —
-          full-stack, backend, or product engineering — including teams that need strong GIS skills
-          in the mix.
+          <span data-i18n="about.p3a">{t["about.p3a"]}</span><span class="text-[var(--white)]" data-i18n="about.p3b">{t["about.p3b"]}</span><span data-i18n="about.p3c">{t["about.p3c"]}</span>
         </p>
       </div>
 
@@ -43,8 +41,8 @@ const facts = [
         {
           facts.map((fact) => (
             <div class="premium-surface p-4" data-spotlight>
-              <dt class="text-[0.65rem] uppercase tracking-wider text-[var(--white-icon)]">{fact.label}</dt>
-              <dd class="mt-1.5 text-sm font-semibold text-[var(--white)] leading-snug">{fact.value}</dd>
+              <dt class="text-[0.65rem] uppercase tracking-wider text-[var(--white-icon)]" data-i18n={fact.labelKey}>{t[fact.labelKey]}</dt>
+              <dd class="mt-1.5 text-sm font-semibold text-[var(--white)] leading-snug" data-i18n={fact.valueKey}>{t[fact.valueKey]}</dd>
             </div>
           ))
         }

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { isLocale, messages, type Locale, type MessageKey } from "@/i18n/messages";
 
 type Module = {
   id: string;
@@ -84,19 +85,42 @@ const modules: Module[] = [
   },
 ];
 
+function useLocale() {
+  const [locale, setLocale] = useState<Locale>("pt");
+
+  useEffect(() => {
+    const sync = () => {
+      const saved = localStorage.getItem("portfolio-lang");
+      if (isLocale(saved)) setLocale(saved);
+    };
+    sync();
+    window.addEventListener("portfolio:lang", sync);
+    return () => window.removeEventListener("portfolio:lang", sync);
+  }, []);
+
+  return locale;
+}
+
+function copy(locale: Locale, key: MessageKey) {
+  return messages[locale][key];
+}
+
 export default function SkillsList() {
+  const locale = useLocale();
   const [active, setActive] = useState(modules[0].id);
   const current = modules.find((m) => m.id === active) ?? modules[0];
+  const name = copy(locale, `skills.${current.id}.name` as MessageKey);
+  const logs = [0, 1, 2].map((n) => copy(locale, `skills.${current.id}.log${n}` as MessageKey));
 
   return (
     <div className="stack-console">
       <header className="stack-console-head">
         <div>
           <p className="type-label !text-[var(--accent-primary)]">stack.manifest</p>
-          <h3 className="stack-console-title">Systems I run in production</h3>
+          <h3 className="stack-console-title">{copy(locale, "skills.title")}</h3>
         </div>
         <p className="stack-console-lead">
-          Full stack in production — UI, APIs, data, GIS, and delivery.
+          {copy(locale, "skills.lead")}
         </p>
       </header>
 
@@ -113,8 +137,10 @@ export default function SkillsList() {
                   aria-pressed={on}
                 >
                   <span className="stack-module-code">{mod.code}</span>
-                  <span className="stack-module-name">{mod.name}</span>
-                  <span className={`stack-module-status ${mod.status}`}>{mod.status}</span>
+                  <span className="stack-module-name">{copy(locale, `skills.${mod.id}.name` as MessageKey)}</span>
+                  <span className={`stack-module-status ${mod.status}`}>
+                    {copy(locale, mod.status === "core" ? "skills.core" : "skills.online")}
+                  </span>
                 </button>
               </li>
             );
@@ -138,12 +164,12 @@ export default function SkillsList() {
               <span className="cmt"># inspect --module {current.code}</span>
               {"\n"}
               <span className="cmd">$</span> status{"\n"}
-              {`  name      ${current.name}\n`}
+              {`  name      ${name}\n`}
               {`  runtime   ${current.stack.join(" · ")}\n`}
               {`  flag      ${current.status === "core" ? "PRIMARY" : "ONLINE"}\n`}
               {"\n"}
               <span className="cmd">$</span> capabilities --verbose{"\n"}
-              {current.log.map((line) => `  ▸  ${line}`).join("\n")}
+              {logs.map((line) => `  ▸  ${line}`).join("\n")}
               {"\n"}
               <span className="cursor">█</span>
             </code>

@@ -140,8 +140,8 @@ const SALVADOR = { lat: -12.9714, lon: -38.5014 };
       const r = Math.min(w, h) * 0.34;
 
       const ocean = ctx.createRadialGradient(cx - r * 0.2, cy - r * 0.25, r * 0.1, cx, cy, r * 1.15);
-      ocean.addColorStop(0, "#12323a");
-      ocean.addColorStop(0.55, "#0a1c24");
+      ocean.addColorStop(0, "#14505c");
+      ocean.addColorStop(0.55, "#0a2834");
       ocean.addColorStop(1, "#061018");
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -153,7 +153,7 @@ const SALVADOR = { lat: -12.9714, lon: -38.5014 };
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.clip();
 
-      ctx.strokeStyle = "rgba(79, 70, 229, 0.14)";
+      ctx.strokeStyle = "rgba(46, 196, 208, 0.28)";
       ctx.lineWidth = 1;
       for (let lon = -180; lon < 180; lon += 15) {
         ctx.beginPath();
@@ -208,9 +208,9 @@ const SALVADOR = { lat: -12.9714, lon: -38.5014 };
         } else ctx.lineTo(x, y);
       }
       ctx.closePath();
-      ctx.fillStyle = "rgba(212, 162, 74, 0.55)";
+      ctx.fillStyle = "rgba(46, 196, 208, 0.38)";
       ctx.fill();
-      ctx.strokeStyle = "rgba(212, 162, 74, 0.95)";
+      ctx.strokeStyle = "rgba(126, 232, 240, 0.95)";
       ctx.lineWidth = 1.25;
       ctx.stroke();
 
@@ -221,13 +221,13 @@ const SALVADOR = { lat: -12.9714, lon: -38.5014 };
         const pulse = reduce ? 1 : 0.65 + Math.sin(t * 2.4) * 0.35;
         ctx.beginPath();
         ctx.arc(px, py, 14 * pulse, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(79, 70, 229, ${0.12 * pulse})`;
+        ctx.fillStyle = `rgba(46, 196, 208, ${0.18 * pulse})`;
         ctx.fill();
         ctx.beginPath();
         ctx.arc(px, py, 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = "#4f46e5";
+        ctx.fillStyle = "#2ec4d0";
         ctx.fill();
-        ctx.strokeStyle = "#e6e1d4";
+        ctx.strokeStyle = "#e7f3f6";
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -236,11 +236,11 @@ const SALVADOR = { lat: -12.9714, lon: -38.5014 };
 
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(230, 225, 212, 0.22)";
+      ctx.strokeStyle = "rgba(46, 196, 208, 0.35)";
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.strokeStyle = "rgba(79, 70, 229, 0.28)";
+      ctx.strokeStyle = "rgba(46, 196, 208, 0.4)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(cx - r - 10, cy);
@@ -254,8 +254,8 @@ const SALVADOR = { lat: -12.9714, lon: -38.5014 };
       ctx.stroke();
 
       const glow = ctx.createRadialGradient(cx, cy, r * 0.7, cx, cy, r * 1.45);
-      glow.addColorStop(0, "rgba(79, 70, 229, 0)");
-      glow.addColorStop(1, "rgba(79, 70, 229, 0.08)");
+      glow.addColorStop(0, "rgba(46, 196, 208, 0)");
+      glow.addColorStop(1, "rgba(46, 196, 208, 0.1)");
       ctx.fillStyle = glow;
       ctx.beginPath();
       ctx.arc(cx, cy, r * 1.45, 0, Math.PI * 2);

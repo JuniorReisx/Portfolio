@@ -1,10 +1,16 @@
 ---
 import { Image } from "astro:assets";
 import SectionHeader from "./SectionHeader.astro";
+import { messages, type MessageKey } from "@/i18n/messages";
+
+const t = messages.pt;
 import movelo from "../../public/movelo.png";
 import PID from "../../public/PID.png";
-import portal from "../../public/portal.png";
 import meeting from "../../public/meeting.png";
+import reservatorios from "../../public/reservatorios.jpg";
+import pocos from "../../public/pocos.jpg";
+import abastecimento from "../../public/abastecimento.jpg";
+import inventario from "../../public/inventario.jpg";
 import type { ImageMetadata } from "astro";
 
 type ProjectStatus = "deployed" | "production" | "private";
@@ -63,19 +69,6 @@ const projects: Project[] = [
     metrics: "Live demo",
   },
   {
-    title: "SIHS Digital Portal",
-    subtitle: "Government systems intranet",
-    image: portal as ImageMetadata,
-    imageAlt: "SIHS unified systems portal home screen",
-    link: "https://github.com/JuniorReisx/Portal---Intranet",
-    preview: "https://sihs-intranet.vercel.app/",
-    status: "deployed",
-    description:
-      "Unified entry point to SIHS digital services for water and sanitation teams — navigation, responsive UI, and TypeScript throughout.",
-    tags: ["React", "TypeScript", "Vite", "Tailwind", "React Router"],
-    metrics: "Live demo",
-  },
-  {
     title: "Movelo Operations",
     subtitle: "Fleet tracking & logistics",
     image: movelo as ImageMetadata,
@@ -100,35 +93,130 @@ const projects: Project[] = [
     metrics: "SIHS · Gov",
   },
 ];
+
+const publicGis = [
+  {
+    key: "inventario",
+    image: inventario,
+    href: "https://portaldaagua.sihs.ba.gov.br/portal/apps/experiencebuilder/experience/?id=64cac37233d342e98fab036d397a93cd",
+  },
+  {
+    key: "res",
+    image: reservatorios,
+    href: "https://portaldaagua.sihs.ba.gov.br/portal/apps/experiencebuilder/experience/?id=33b4b8dab2194ae086c959034057e7f5",
+  },
+  {
+    key: "pocos",
+    image: pocos,
+    href: "https://portaldaagua.sihs.ba.gov.br/portal/apps/experiencebuilder/experience/?id=7a7782444a494517a1c93f17e0d21a54",
+  },
+  {
+    key: "abastecimento",
+    image: abastecimento,
+    href: "https://portaldaagua.sihs.ba.gov.br/portal/apps/experiencebuilder/experience/?id=262172d5cb4e452a8de3847d2bdcd86c",
+  },
+] as const;
 ---
 
 <section
   id="projects"
-  class="py-20 md:py-28 border-t border-[#ffffff08] text-[var(--white)]"
-  aria-label="Featured projects"
+  class="py-20 md:py-28 border-t border-[color-mix(in_srgb,var(--accent-primary)_32%,transparent)] text-[var(--white)]"
+  aria-label={t["projects.aria"]}
+  data-i18n-aria="projects.aria"
 >
   <div class="max-w-5xl mx-auto px-4 sm:px-0">
     <SectionHeader
-      index="02"
-      eyebrow="Selected work"
-      title="Shipped products"
-      description="Government platforms, ops tools, and web products — including GIS when the problem needs a map."
+      index="03"
+      eyebrow={t["projects.eyebrow"]}
+      eyebrowKey="projects.eyebrow"
+      title={t["projects.title"]}
+      titleKey="projects.title"
+      description={t["projects.description"]}
+      descriptionKey="projects.description"
     />
 
+    <div class="gis-head">
+      <h3 class="type-label" data-i18n="projects.gis">{t["projects.gis"]}</h3>
+      <p class="gis-stack" data-i18n="projects.gisStack">{t["projects.gisStack"]}</p>
+    </div>
+
+    <ul class="gis-grid" role="list">
+      {
+        publicGis.map((item) => {
+          const k = (suffix: string) => `${item.key}.${suffix}` as MessageKey;
+          return (
+            <li>
+              <article class="gis-card reveal-on-scroll" data-spotlight>
+                <div class="gis-thumb">
+                  <Image
+                    src={item.image}
+                    alt={t[k("alt")]}
+                    data-i18n-alt={k("alt")}
+                    width={960}
+                    height={540}
+                    loading="lazy"
+                    class="gis-thumb-img"
+                  />
+                  <span class="gis-badge" data-i18n="res.badge">{t["res.badge"]}</span>
+                </div>
+                <div class="gis-body">
+                  <h3 class="gis-title" data-i18n={k("title")}>{t[k("title")]}</h3>
+                  <p class="gis-subtitle" data-i18n={k("subtitle")}>{t[k("subtitle")]}</p>
+                  <p class="gis-desc" data-i18n={k("desc")}>{t[k("desc")]}</p>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-preview btn-primary gis-live"
+                    aria-label={t[k("live")]}
+                    data-i18n-aria={k("live")}
+                  >
+                    <span data-i18n="projects.live">{t["projects.live"]}</span>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      class="size-3.5 shrink-0"
+                      aria-hidden="true"
+                    >
+                      <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z" />
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <article class="gis-internal premium-surface reveal-on-scroll" data-spotlight>
+      <p class="type-label text-[var(--accent-primary)]" data-i18n="projects.internal">{t["projects.internal"]}</p>
+      <div>
+        <h3 class="gis-title" data-i18n="gis.2.title">{t["gis.2.title"]}</h3>
+        <p class="gis-desc" data-i18n="gis.2.desc">{t["gis.2.desc"]}</p>
+        <p class="gis-note" data-i18n="gis.2.note">{t["gis.2.note"]}</p>
+      </div>
+    </article>
+
+    <p class="type-label software-label" data-i18n="projects.software">{t["projects.software"]}</p>
     <ul class="projects-grid" role="list">
       {
         projects.map((project, i) => {
           const status = statusStyles[project.status];
+          const k = (suffix: string) => `projects.${i}.${suffix}` as MessageKey;
+          const statusKey = `status.${project.status}` as MessageKey;
           return (
             <li>
               <article
-                class="reveal-on-scroll project-card project-card-glow group" data-spotlight data-cursor="project" data-cursor-label="View"
+                class="reveal-on-scroll project-card project-card-glow group" data-spotlight data-cursor="project" data-cursor-label={t["projects.view"]} data-i18n-cursor="projects.view"
                 style={`transition-delay: ${i * 0.05}s`}
               >
                 <div class="project-thumb">
                   <Image
                     src={project.image}
-                    alt={project.imageAlt}
+                    alt={t[k("alt")]}
+                    data-i18n-alt={k("alt")}
                     width={320}
                     height={180}
                     loading="lazy"
@@ -136,10 +224,10 @@ const projects: Project[] = [
                   />
                   <div class="project-thumb-overlay" aria-hidden="true" />
                   {project.metrics && (
-                    <span class="project-metric">{project.metrics}</span>
+                    <span class="project-metric" data-i18n={k("metrics")}>{t[k("metrics")]}</span>
                   )}
-                  <span class={`project-status ${status.class}`}>
-                    {status.label}
+                  <span class={`project-status ${status.class}`} data-i18n={statusKey}>
+                    {t[statusKey]}
                   </span>
                 </div>
 
@@ -147,11 +235,11 @@ const projects: Project[] = [
                   <header class="project-header">
                     <h3 class="project-title">{project.title}</h3>
                     {project.subtitle && (
-                      <p class="project-subtitle">{project.subtitle}</p>
+                      <p class="project-subtitle" data-i18n={k("subtitle")}>{t[k("subtitle")]}</p>
                     )}
                   </header>
 
-                  <p class="project-desc">{project.description}</p>
+                  <p class="project-desc" data-i18n={k("description")}>{t[k("description")]}</p>
 
                   <ul class="project-tags" role="list">
                     {project.tags.map((tag) => (
@@ -167,7 +255,8 @@ const projects: Project[] = [
                       target="_blank"
                       rel="noopener noreferrer"
                       class="project-link"
-                      aria-label={`${project.title} source code on GitHub`}
+                      aria-label={t[k("github")]}
+                      data-i18n-aria={k("github")}
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -186,9 +275,10 @@ const projects: Project[] = [
                         target="_blank"
                         rel="noopener noreferrer"
                         class="project-preview btn-primary"
-                        aria-label={`Live preview of ${project.title}`}
+                        aria-label={t[k("preview")]}
+                        data-i18n-aria={k("preview")}
                       >
-                        Live preview
+                        <span data-i18n="projects.live">{t["projects.live"]}</span>
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 24 24"
@@ -200,8 +290,8 @@ const projects: Project[] = [
                         </svg>
                       </a>
                     ) : (
-                      <span class="project-private-note">
-                        Preview on request (private)
+                      <span class="project-private-note" data-i18n="projects.privateNote">
+                        {t["projects.privateNote"]}
                       </span>
                     )}
                   </div>
@@ -213,14 +303,16 @@ const projects: Project[] = [
       }
     </ul>
 
+
     <a
       href="https://github.com/JuniorReisx?tab=repositories"
       target="_blank"
       rel="noopener noreferrer"
       class="reveal-on-scroll projects-github-cta group"
-      aria-label="Explore all repositories on GitHub"
+      aria-label={t["projects.githubAll"]}
+      data-i18n-aria="projects.githubAll"
     >
-      <span>Explore all repositories on GitHub</span>
+      <span data-i18n="projects.githubAll">{t["projects.githubAll"]}</span>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
@@ -454,5 +546,152 @@ const projects: Project[] = [
   .projects-github-cta:hover {
     border-color: color-mix(in srgb, var(--sec) 40%, transparent);
     color: var(--sec);
+  }
+
+  .gis-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1.25rem;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .software-label {
+    margin-top: 4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .gis-stack {
+    font-size: 0.75rem;
+    letter-spacing: 0.01em;
+    color: var(--text-muted, var(--white-icon));
+  }
+
+  .gis-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 768px) {
+    .gis-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .gis-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid #ffffff10;
+    background: linear-gradient(145deg, #ffffff0a 0%, #ffffff02 100%);
+    transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gis-card:hover,
+  .gis-card:focus-within {
+    border-color: color-mix(in srgb, var(--accent-primary) 45%, transparent);
+    transform: translateY(-2px);
+  }
+
+  .gis-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #061018;
+  }
+
+  .gis-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
+
+  .gis-badge {
+    position: absolute;
+    top: 0.55rem;
+    left: 0.55rem;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-gold, #7ee8f0);
+    background: #041018d6;
+    border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  .gis-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 0.9rem 1rem 1rem;
+    min-width: 0;
+  }
+
+  .gis-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 650;
+    line-height: 1.3;
+    color: var(--white);
+  }
+
+  .gis-subtitle {
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
+    color: var(--accent-primary);
+  }
+
+  .gis-desc {
+    margin-top: 0.55rem;
+    flex: 1;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--text-secondary, var(--white-icon));
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .gis-live {
+    margin-top: 0.9rem;
+    margin-left: 0;
+    align-self: flex-start;
+  }
+
+  .gis-internal {
+    display: grid;
+    gap: 0.35rem 1.5rem;
+    margin-top: 1rem;
+    padding: 1.1rem 1.15rem;
+  }
+
+  @media (min-width: 768px) {
+    .gis-internal {
+      grid-template-columns: 9.5rem 1fr;
+      align-items: start;
+    }
+  }
+
+  .gis-internal .gis-desc {
+    -webkit-line-clamp: unset;
+    display: block;
+    overflow: visible;
+  }
+
+  .gis-note {
+    margin-top: 0.45rem;
+    font-size: 0.8125rem;
+    color: var(--text-primary, var(--white));
   }
 </style>

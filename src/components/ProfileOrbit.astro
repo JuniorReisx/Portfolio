@@ -1,4 +1,8 @@
 ---
+import { messages } from "@/i18n/messages";
+
+const t = messages.pt;
+
 const orbit = [
   { src: "/svg/react.svg", label: "React" },
   { src: "/svg/typeScript.svg", label: "TypeScript" },
@@ -30,15 +34,16 @@ const orbit = [
   <div class="profile-orbit-core">
     <img
       src="/portrait.png"
-      alt="Junior Reis, software developer"
+      alt={t["hero.portrait"]}
+      data-i18n-alt="hero.portrait"
       width="400"
       height="400"
     />
   </div>
 </div>
 
-<p class="profile-orbit-meta type-label">
-  Salvador · Bahia · 12.9714°S 38.5014°W
+<p class="profile-orbit-meta type-label" data-i18n="hero.place">
+  {t["hero.place"]}
 </p>
 
 <style>
@@ -53,7 +58,7 @@ const orbit = [
     position: absolute;
     inset: 12%;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(79, 70, 229, 0.18), transparent 68%);
+    background: radial-gradient(circle, rgba(var(--accent-rgb), 0.18), transparent 68%);
     filter: blur(12px);
   }
 

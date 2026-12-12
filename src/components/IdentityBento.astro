@@ -1,28 +1,34 @@
 ---
+import { messages } from "@/i18n/messages";
+
+const t = messages.pt;
+
 const tiles = [
-  { k: "Coordinates", v: "12.9714°S · 38.5014°W", s: "Salvador, Bahia" },
-  { k: "Theatre", v: "Brasil · South America", s: "Atlantic seaboard" },
-  { k: "Domain", v: "Software products", s: "Web · APIs · GIS" },
-  { k: "Sector", v: "Public infrastructure", s: "SIHS · Government of Bahia" },
-];
+  { k: "identity.coordinates", v: "12.9714°S · 38.5014°W", s: "identity.salvador" },
+  { k: "identity.theatre", v: "identity.theatreV", s: "identity.theatreS" },
+  { k: "identity.domain", v: "identity.domainV", s: "identity.domainS" },
+  { k: "identity.sector", v: "identity.sectorV", s: "identity.sectorS" },
+] as const;
 ---
 
-<section class="py-6 md:py-10" aria-label="Identity">
+<section class="py-6 md:py-10" aria-label={t["identity.aria"]} data-i18n-aria="identity.aria">
   <div class="max-w-5xl mx-auto">
     <div class="identity-bento reveal-on-scroll">
       {
         tiles.map((tile) => (
           <article class="identity-tile" data-spotlight>
-            <p class="type-label">{tile.k}</p>
-            <p class="identity-tile-value">{tile.v}</p>
-            <p class="identity-tile-sub">{tile.s}</p>
+            <p class="type-label" data-i18n={tile.k}>{t[tile.k]}</p>
+            <p class="identity-tile-value" data-i18n={tile.v === "12.9714°S · 38.5014°W" ? undefined : tile.v}>
+              {tile.v === "12.9714°S · 38.5014°W" ? tile.v : t[tile.v]}
+            </p>
+            <p class="identity-tile-sub" data-i18n={tile.s}>{t[tile.s]}</p>
           </article>
         ))
       }
       <article class="identity-tile identity-tile--live" data-spotlight>
-        <p class="type-label">Local time</p>
+        <p class="type-label" data-i18n="identity.time">{t["identity.time"]}</p>
         <p class="identity-tile-value tabular-nums" id="bahia-clock">UTC−3</p>
-        <p class="identity-tile-sub">America/Bahia · open to worldwide remote</p>
+        <p class="identity-tile-sub" data-i18n="identity.timeS">{t["identity.timeS"]}</p>
       </article>
     </div>
   </div>
@@ -51,7 +57,7 @@ const tiles = [
     padding: 1.15rem 1.2rem;
     border: 1px solid var(--border-subtle);
     background:
-      linear-gradient(180deg, rgba(79, 70, 229, 0.04), transparent 42%),
+      linear-gradient(180deg, rgba(var(--accent-rgb), 0.04), transparent 42%),
       color-mix(in srgb, var(--bg-secondary) 88%, transparent);
     min-height: 7.25rem;
     display: flex;
@@ -86,8 +92,14 @@ const tiles = [
 <script>
   const el = document.getElementById("bahia-clock");
   if (el) {
+    const clockLocale = () => {
+      const lang = document.documentElement.lang;
+      if (lang.startsWith("es")) return "es-ES";
+      if (lang.startsWith("en")) return "en-GB";
+      return "pt-BR";
+    };
     const tick = () => {
-      el.textContent = new Date().toLocaleTimeString("en-GB", {
+      el.textContent = new Date().toLocaleTimeString(clockLocale(), {
         hour: "2-digit",
         minute: "2-digit",
         timeZone: "America/Bahia",
@@ -96,5 +108,6 @@ const tiles = [
     };
     tick();
     setInterval(tick, 30_000);
+    window.addEventListener("portfolio:lang", tick);
   }
 </script>
